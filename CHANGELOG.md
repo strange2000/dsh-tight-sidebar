@@ -11,6 +11,23 @@
 
 ---
 
+## v23 · 2.2.0 —— 🖼️ 皮肤卡片补上缩略图 ✅
+
+之前这张本地皮肤在皮肤中心是一张「空卡片」：有名字和说明，但卡片顶部的缩略图区域是一片空白。
+
+修法分两处：
+
+- `skin/skin.json` 的 `preview` 字段指向 `preview/light.jpg` / `preview/dark.jpg`；
+- 新增 `skin/preview/`，放一张 before/after 对照图（明暗色两套共用，皮肤中心按当前主题取用）。
+
+皮肤中心后端把这个字段写进 catalog（`/api/skin-center/v2/catalog`），前端在卡片上渲染 `<img src="…/skins/tight-sidebar/preview/light.jpg">`。本地皮肤没有市场版本号和「检查更新」按钮，但缩略图走的是同一条路径。
+
+**坑**：皮肤中心前端在页面加载时抓一次 catalog 就缓存住，不会因为你改了 `skin.json` 而自动刷新。改完 `skin.json` 后需要重开设置窗口（或重进皮肤页面），让前端重新抓 catalog，缩略图才会出现。后端预览图 URL 返回 200、图片本身正确，但页面仍旧空白——这种「后端对、前端旧」的情况，不是文件没写对。
+
+> 实测环境：Windows + DSH NEXT 桌面端；catalog 与预览图 URL 均 HTTP 200，`preview.light/dark` 字段正确，重开设置窗口后卡片缩略图正常显示。
+
+---
+
 ## v22 · 16,241 B / 293 行 —— 🎯 第二个 `span` 里装的是图标时，别再把它当文字藏掉 ✅
 
 2d 那条把「按钮自带的文字标签」藏掉，圆图标里只留图形，选择器是 `span:nth-child(2)`。

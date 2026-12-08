@@ -11,6 +11,23 @@
 
 ---
 
+## v23 · 2.2.0 — 🖼️ Thumbnail added to the skin card ✅
+
+Before this, the locally installed skin showed an empty card in the skin center: name and description were there, but the thumbnail area was blank.
+
+The fix has two parts:
+
+- Add a `preview` field to `skin/skin.json`, pointing at `preview/light.jpg` / `preview/dark.jpg`;
+- Add `skin/preview/` with a before/after comparison image (shared by both themes; the skin center picks the right one from the current theme).
+
+The skin-center backend writes this field into the catalog (`/api/skin-center/v2/catalog`), and the front end renders `<img src="…/skins/tight-sidebar/preview/light.jpg">` on the card. Local skins have no marketplace version or update button, but their thumbnails go through the same path.
+
+**Trap**: the skin-center front end fetches the catalog once on page load and caches it; editing `skin.json` alone won't refresh it. You need to reopen the settings window (or re-enter the skin page) so the front end refetches the catalog and the thumbnail appears. The preview URL returning 200 with a correct image while the card stays blank is a "backend right, front end stale" case — not a file problem.
+
+> Tested on Windows with DSH NEXT Desktop; catalog and preview URLs both HTTP 200, `preview.light/dark` fields correct, thumbnail shows after reopening the settings window.
+
+---
+
 ## v22 · 16,241 B / 293 lines — 🎯 When the second `span` holds an icon, stop treating it as a text label ✅
 
 Rule 2d hides a button's own text label so the round icon shows only its glyph; its selector is `span:nth-child(2)`.
