@@ -79,12 +79,14 @@ Requires the skin-center plugin `@linxin666/dsh-client-ui-skin-center` (it provi
 > **No terminal?** Grab the release zip **[dsh-tight-sidebar-v2.2.0.zip](https://github.com/strange2000/dsh-tight-sidebar/releases/latest)**, unzip it, and drop the whole `tight-sidebar` folder into `~/.dsh/skins/` (`%USERPROFILE%\.dsh\skins\` on Windows). All files land in place (including the `preview/` thumbnails) — continue from step 2️⃣. The zip also ships an `安装说明.txt` with the same steps.
 
 ```bash
-# 1️⃣ Or copy the three files into the user skin directory
+# 1️⃣ Or copy the files into the user skin directory (including the `preview/` thumbnails)
 #    macOS:   ~/.dsh/skins/tight-sidebar/
 #    Windows: %USERPROFILE%\.dsh\skins\tight-sidebar\
 
 mkdir -p ~/.dsh/skins/tight-sidebar
+mkdir -p ~/.dsh/skins/tight-sidebar/preview
 cp skin/skin.json skin/skin.css skin/patches.css ~/.dsh/skins/tight-sidebar/
+cp skin/preview/light.jpg skin/preview/dark.jpg ~/.dsh/skins/tight-sidebar/preview/
 ```
 
 ```text
