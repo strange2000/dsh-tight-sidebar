@@ -81,12 +81,14 @@
 > **不想碰命令行？** 直接下发布包 **[dsh-tight-sidebar-v2.2.0.zip](https://github.com/strange2000/dsh-tight-sidebar/releases/latest)**，解压后把里面的 `tight-sidebar` 整个文件夹放进 `~/.dsh/skins/`（Windows 是 `%USERPROFILE%\.dsh\skins\`），文件就位（含 `preview/` 缩略图），然后从第 2️⃣ 步开始。压缩包里另附一份 `安装说明.txt`。
 
 ```bash
-# 1️⃣ 或者：三个文件手动放进用户皮肤目录
+# 1️⃣ 或者：手动把文件放进用户皮肤目录（含 `preview/` 缩略图）
 #    macOS:   ~/.dsh/skins/tight-sidebar/
 #    Windows: %USERPROFILE%\.dsh\skins\tight-sidebar\
 
 mkdir -p ~/.dsh/skins/tight-sidebar
+mkdir -p ~/.dsh/skins/tight-sidebar/preview
 cp skin/skin.json skin/skin.css skin/patches.css ~/.dsh/skins/tight-sidebar/
+cp skin/preview/light.jpg skin/preview/dark.jpg ~/.dsh/skins/tight-sidebar/preview/
 ```
 
 ```text
