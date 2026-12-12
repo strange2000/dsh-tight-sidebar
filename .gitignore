@@ -2,3 +2,6 @@
 Thumbs.db
 *.bak
 *.log
+
+# 发布包由 Release 附件承载，不进仓库
+*.zip
