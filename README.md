@@ -78,7 +78,7 @@
 
 需要 DSH 已装皮肤中心插件 `@linxin666/dsh-client-ui-skin-center`（它提供 `~/.dsh/skins` 目录与 L3 补丁通道）。
 
-> **不想碰命令行？** 直接下发布包 **[dsh-tight-sidebar-v2.2.0.zip](https://github.com/strange2000/dsh-tight-sidebar/releases/latest)**，解压后把里面的 `tight-sidebar` 整个文件夹放进 `~/.dsh/skins/`（Windows 是 `%USERPROFILE%\.dsh\skins\`），文件就位（含 `preview/` 缩略图），然后从第 2️⃣ 步开始。压缩包里另附一份 `安装说明.txt`。
+> **不想碰命令行？** 直接下发布包 **[dsh-tight-sidebar-v2.3.0.zip](https://github.com/strange2000/dsh-tight-sidebar/releases/latest)**，解压后把里面的 `tight-sidebar` 整个文件夹放进 `~/.dsh/skins/`（Windows 是 `%USERPROFILE%\.dsh\skins\`），文件就位（含 `preview/` 缩略图），然后从第 2️⃣ 步开始。压缩包里另附一份 `安装说明.txt`。
 
 ```bash
 # 1️⃣ 或者：手动把文件放进用户皮肤目录（含 `preview/` 缩略图）
@@ -126,7 +126,7 @@ cp skin/preview/light.jpg skin/preview/dark.jpg ~/.dsh/skins/tight-sidebar/previ
 
 ## 📜 版本与教训
 
-一共 **21 个编号版本**，其中 **10 个是被推翻的尝试**：网格两列、`display:contents` 摊平、特异性分层、按序号定位、flex 重排…… 几乎每条死路都走过。
+一共 **31 个编号版本**，其中 **13 个是被推翻的尝试**：网格两列、`display:contents` 摊平、特异性分层、按序号定位、flex 重排、按类名点名包装层、给容器补内边距…… 几乎每条死路都走过。
 
 每个版本为什么失败、教训是什么，全写在 **[CHANGELOG.md](CHANGELOG.md)** —— 那部分比成品更有用。
 
@@ -135,7 +135,9 @@ cp skin/preview/light.jpg skin/preview/dark.jpg ~/.dsh/skins/tight-sidebar/previ
 | v1 | macOS 移植初版（面板两列） |
 | v7 | 页脚图标首次成功并入账号行 ✅ |
 | v15 | 稳定基线：面板图标条 + v7 页脚 ✅ |
-| v21 | 让位自适应 + 清掉 36px 空带 ✅ **当前** |
+| v21 | 让位自适应 + 清掉 36px 空带 ✅ |
+| v24 | 适配 `0.2.3-alpha.4` 新增的 38px 包装层 ✅ |
+| v31 | 图标回到格子正中、页脚图标贴到侧栏右缘 ✅ **当前** |
 
 ## 🧩 适配自己的版本
 

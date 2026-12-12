@@ -7,9 +7,58 @@
 </div>
 
 > A complete record of how this skin got here. ✅ = maintainer-confirmed, ❌ = rejected, ⚠️ = works but hides a trap.
-> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22.
+> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31.
 
 ---
+
+## v26–v31 · 24,463 B / 446 lines · `2.3.0` — 🎯 The icons were never "left-shifted" by the container; they were not centred ✅
+
+Three symptoms, pushed back three times by the user, and it only settled once the element boxes were read **straight out of the running GUI in a browser**:
+
+1. The whole strip of panel icons sat left of the "Workspace" heading;
+2. "More" (the grid-plus tile) sat about 20px right of the other icons in its row;
+3. The two round footer icons overlapped the account name.
+
+**The chain of wrong turns (worth recording)**
+
+| Round | What was tried | Result |
+| :--: | --- | --- |
+| v25 | Point at the `panelEntry` / `moreAnchor` class names | Aligned in the Web GUI, "More" still 20px off in the desktop app |
+| v26 | Flatten two levels of wrappers with a wildcard + add `padding-left:10px` to `panelList` | **Changed nothing visible** |
+| — | Measure with `CopyFromScreen` / `PrintWindow` window grabs | Never captured Electron's self-drawn footer, produced a false "the footer disappeared" report |
+
+**Real cause**: the v26 "flatten the inner level" rule was `[class*="panelList"] > * > *:not(button)` — but a `panelEntry`'s direct children are not just the `button`; `panelGlyph` and `panelTitle` are two `span`s as well. The rule forced the icon itself to `position:static` + 32×32, which destroyed its centring: `panelEntry` was already at x=18 while `panelGlyph` got dragged back to x=8. **So any amount of padding on the outside was pointless — the icon was never inside the tile.**
+
+**Fix**
+
+```css
+/* Flatten only the panelEntry level; touch nothing inside it (v27 removed the harmful inner rule) */
+body:not(:has([data-sidebar-collapsed])) [class*="panelList"] > * { /* 32×32, no border-inline */ }
+
+/* The icon itself: absolute + zero insets + auto margins forces it back to the tile centre */
+body:not(:has([data-sidebar-collapsed])) [class*="panelList"] [class*="panelGlyph"] {
+  position: absolute !important; inset: 0 !important; margin: auto !important;
+  width: 16px !important; height: 16px !important;
+}
+```
+
+Once the icon sits in the centre of its 32px tile, the first column's left edge lands at **18.3**, while the "Workspace" heading and its folder icon measure **19** — aligned by construction. **`panelList` needs no `padding` at all** (v29's 5px and v30's 0 were both just undoing v26's 10px).
+
+"More" is a different structure; `> *:has(> button[aria-haspopup="menu"])` pins both the shell and its inner button to 32×32.
+
+**Footer**: the absolutely-positioned containing block's right edge is 46px short of `footArea`'s right edge (root cause undiagnosed, possibly another layer with right padding). Rather than guess, all five `right` values were shifted by −46: `6→-40`, `48→2`, `90→44`, `132→86`, `174→128`. The monitor icon's right edge went from 225.7 to **270** against a sidebar right edge of 272 — flush.
+
+**The extra pin button that appears on hover**: upstream `SidebarRoot.tsx:96` reads `{wide && canUnpin && …}` — it is only rendered in the wide (labelled) layout. This icon strip emulates the collapsed layout, so keeping it would mean a second clickable target on top of a 32px tile, which always covers the icon. It is hidden; unpinning still works from the "More" menu.
+
+> Two lessons. ① **Electron window screenshots are not trustworthy**: `CopyFromScreen` and `PrintWindow` (all three flags) both returned a blank footer for a window where the user could plainly see the icons — treating "I didn't capture it" as "it isn't there" cost a whole round. ② **The right move is to open the Web GUI in a browser and measure**: desktop and Web GUI share the same rendering code, and `browser_screenshot` plus DOM boxes give coordinates accurate to a decimal place, better than eyes or pixel scans.
+
+> Tested on Windows with DSH NEXT Desktop (`0.2.3-alpha.4`); Web GUI 1280×800, sidebar 280px expanded.
+
+## v24–v25 · 321 lines — 🔩 `0.2.3-alpha.4` ships an extra 38px wrapper ✅
+
+After the host upgrade, a `.panelEntry` wrapper appeared between `panelList` and `panelRow`, and upstream gives it `border-inline: 3px` — measured **38px** wide while the icon is 32px. The selected background and hover highlight are painted on that layer, so it looks like "the background block is a ring fatter than the icon".
+
+v24 pins the wrapper to 32px and removes the 3px border so the background and the icon coincide. v25 further targets the `panelEntry` / `moreAnchor` class names — aligned in the Web GUI, but "More" stayed 20px off in the desktop app, which led to the wildcard approach in v26 (see above).
 
 ## v23 · 2.2.0 — 🖼️ Thumbnail added to the skin card ✅
 

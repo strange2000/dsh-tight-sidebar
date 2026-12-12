@@ -7,9 +7,58 @@
 </div>
 
 > 一份「怎么走到今天」的完整记录。✅ = 维护者确认可用，❌ = 被推翻，⚠️ = 可用但埋了雷。
-> 版本号是迭代序号，不是发布号 —— **正式发布从 `2.0.0` 起**（对应 v21），`2.1.0` = v22。
+> 版本号是迭代序号，不是发布号 —— **正式发布从 `2.0.0` 起**（对应 v21），`2.1.0` = v22，`2.2.0` = v23，`2.3.0` = v31。
 
 ---
+
+## v26–v31 · 24,463 B / 446 行 · `2.3.0` —— 🎯 图标「左偏」不是容器问题，是图标没居中 ✅
+
+三个现象被连着打回三次，最后靠**浏览器直读运行中 GUI 的元素盒子**才定住：
+
+1. 面板那一排图标整体比「工作区」标题靠左；
+2. 「更多」（田字格+）比同列其他图标偏右约 20px；
+3. 底栏两枚圆图标压到账号名文字上。
+
+**误判链（值得记下来）**
+
+| 轮次 | 做法 | 结果 |
+| :--: | --- | --- |
+| v25 | 点名 `panelEntry` / `moreAnchor` 两类名 | Web GUI 对齐，桌面 App「更多」仍偏 20px |
+| v26 | 改通配压平两层 + 给 `panelList` 加 `padding-left:10px` | **改了等于没改** |
+| — | 用 `CopyFromScreen` / `PrintWindow` 量窗口截图 | 抓不到 Electron 自绘的底栏，误报「页脚整块消失」 |
+
+**真因**：v26 那条「里层压平」写的是 `[class*="panelList"] > * > *:not(button)` —— 而 `panelEntry` 的直接子元素除了 `button`，还有 `panelGlyph` 和 `panelTitle` 两个 `span`。它把图标本身一起设成 `position:static` + 32×32，等于把图标的居中定位打掉：`panelEntry` 已经在 x=18，`panelGlyph` 却被拽回 x=8。**所以外面加多少内边距都是白加——图标压根没在格子里。**
+
+**修法**
+
+```css
+/* 只压 panelEntry 这一层，里层一个都不碰（v27 删掉了误伤的里层规则） */
+body:not(:has([data-sidebar-collapsed])) [class*="panelList"] > * { /* 32×32，去 border-inline */ }
+
+/* 图标本体：绝对定位 + 四边归零 + 自动外边距，逼回格子正中 */
+body:not(:has([data-sidebar-collapsed])) [class*="panelList"] [class*="panelGlyph"] {
+  position: absolute !important; inset: 0 !important; margin: auto !important;
+  width: 16px !important; height: 16px !important;
+}
+```
+
+图标回到 32px 格子正中后，第一列左缘落在 **18.3**，而「工作区」标题与工作区文件夹图标实测 **19** —— 天生对齐。**`panelList` 不需要任何 `padding`**（v29 的 5px、v30 的 0 都是在撤 v26 那个 10px）。
+
+「更多」那枚是另一套结构，用 `> *:has(> button[aria-haspopup="menu"])` 把壳和内部按钮都钉成 32×32。
+
+**页脚**：绝对定位的包含块右缘比 `footArea` 右缘少 46px（成因未确诊，疑似中间层还有右内边距），不去猜根因，直接把五档 `right` 整体减 46：`6→-40`、`48→2`、`90→44`、`132→86`、`174→128`。显示器图标右缘从 225.7 推到 **270**，侧栏右缘 272 —— 贴住了。
+
+**悬浮多出来的那颗固定按钮**：官方 `SidebarRoot.tsx:96` 是 `{wide && canUnpin && …}`，只在有文字的宽版才渲染。我们这套图标条模拟的就是窄版，留着它等于在 32px 格子上叠第二个可点目标，必然压住图标，所以直接隐藏；取消固定走「更多」菜单。
+
+> 教训有两条。① **Electron 窗口截图不可信**：`CopyFromScreen` 与 `PrintWindow`（三种 flag 都试了）抓同一个窗口，侧栏底部是纯空白，而用户屏幕上图标好端端在那——把"我没截到"当成"不存在"，白追了一轮。② **正解是打开 Web GUI 用浏览器量**：桌面端与 Web GUI 共用同一套渲染代码，`browser_screenshot` + DOM 盒子能给出精确到小数点后一位的坐标，比肉眼和像素扫描都准。
+
+> 实测环境：Windows + DSH NEXT 桌面端（`0.2.3-alpha.4`）；Web GUI 1280×800、侧栏 280px 展开。
+
+## v24–v25 · 321 行 —— 🔩 `0.2.3-alpha.4` 多出一层 38px 的包装 ✅
+
+宿主升级后在 `panelList` 与 `panelRow` 之间新增了 `.panelEntry` 包装层，官方给它 `border-inline: 3px`，实测宽 **38px**（图标只有 32px）：选中底色与 hover 高亮画在这层上，比图标宽 6px，视觉上就是「背景块比图标胖一圈」。
+
+v24 把包装层也压到 32px 并去掉那 3px 边框，让背景块与图标完全重合。v25 进一步点名 `panelEntry` / `moreAnchor` 两类——Web GUI 里对齐了，桌面 App 里「更多」仍偏 20px，于是有了 v26 的通配方案（见上一条）。
 
 ## v23 · 2.2.0 —— 🖼️ 皮肤卡片补上缩略图 ✅
 

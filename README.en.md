@@ -76,7 +76,7 @@ Every rule is prefixed with `body:not(:has([data-sidebar-collapsed]))` — **the
 
 Requires the skin-center plugin `@linxin666/dsh-client-ui-skin-center` (it provides the `~/.dsh/skins` directory and the L3 patch channel).
 
-> **No terminal?** Grab the release zip **[dsh-tight-sidebar-v2.2.0.zip](https://github.com/strange2000/dsh-tight-sidebar/releases/latest)**, unzip it, and drop the whole `tight-sidebar` folder into `~/.dsh/skins/` (`%USERPROFILE%\.dsh\skins\` on Windows). All files land in place (including the `preview/` thumbnails) — continue from step 2️⃣. The zip also ships an `安装说明.txt` with the same steps.
+> **No terminal?** Grab the release zip **[dsh-tight-sidebar-v2.3.0.zip](https://github.com/strange2000/dsh-tight-sidebar/releases/latest)**, unzip it, and drop the whole `tight-sidebar` folder into `~/.dsh/skins/` (`%USERPROFILE%\.dsh\skins\` on Windows). All files land in place (including the `preview/` thumbnails) — continue from step 2️⃣. The zip also ships an `安装说明.txt` with the same steps.
 
 ```bash
 # 1️⃣ Or copy the files into the user skin directory (including the `preview/` thumbnails)
@@ -124,7 +124,7 @@ Once the footer icons are pinned to the right of the account row with `position:
 
 ## 📜 Versions & lessons
 
-**21 numbered iterations, 10 of them rejected**: two-column grid, `display:contents` flattening, specificity tiers, index-based positioning, flex re-flow — nearly every dead end was walked.
+**31 numbered iterations, 13 of them rejected**: two-column grid, `display:contents` flattening, specificity tiers, index-based positioning, flex re-flow, targeting wrapper class names, padding the container — nearly every dead end was walked.
 
 Why each one failed is documented in **[CHANGELOG.en.md](CHANGELOG.en.md)** — that part is more useful than the final file.
 
@@ -133,7 +133,9 @@ Why each one failed is documented in **[CHANGELOG.en.md](CHANGELOG.en.md)** — 
 | v1 | macOS port (two-column panels) |
 | v7 | Footer icons successfully merged into the account row ✅ |
 | v15 | Stable baseline: icon bar + v7 footer ✅ |
-| v21 | Adaptive reserved space + 36px band removed ✅ **current** |
+| v21 | Adaptive reserved space + 36px band removed ✅ |
+| v24 | Adapts to the 38px wrapper added in `0.2.3-alpha.4` ✅ |
+| v31 | Icons centred in their tiles, footer icons flush to the sidebar edge ✅ **current** |
 
 ## 🧩 Tuning it for your build
 
