@@ -147,6 +147,16 @@ Why each one failed is documented in **[CHANGELOG.en.md](CHANGELOG.en.md)** — 
 
 Capacity formula: `n · T + (n − 1) · G ≤ W` (n icons, size T, gap G, available width W).
 
+## 🤝 Contributing
+
+Run the self-check before you start (zero dependencies, no `npm install`):
+
+```bash
+node scripts/validate-skin.mjs
+```
+
+The three hard constraints, PR granularity, commit message format and required issue fields are in [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
+
 ## 📄 License
 
 [![MIT](https://img.shields.io/badge/license-MIT-3da639?style=flat-square)](LICENSE) · Use it, fork it, break it — no warranty 😄

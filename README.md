@@ -151,6 +151,16 @@ cp skin/preview/light.jpg skin/preview/dark.jpg ~/.dsh/skins/tight-sidebar/previ
 
 容量公式：`n · T + (n − 1) · G ≤ W`（n 个图标、单个 T、间隙 G、可用宽度 W）。
 
+## 🤝 参与改进
+
+动手前先跑一遍自检（零依赖，不用 `npm install`）：
+
+```bash
+node scripts/validate-skin.mjs
+```
+
+三条硬约束、PR 粒度、提交信息格式、Issue 必填项都在 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
 ## 📄 License
 
 [![MIT](https://img.shields.io/badge/license-MIT-3da639?style=flat-square)](LICENSE) · 随便用、随便改，出问题别找我 😄
