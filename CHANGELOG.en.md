@@ -7,7 +7,19 @@
 </div>
 
 > A complete record of how this skin got here. ✅ = maintainer-confirmed, ❌ = rejected, ⚠️ = works but hides a trap.
-> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31.
+> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31, `2.4.0` = v32.
+
+---
+
+## v32 · 26,892 B / 484 lines · `2.4.0` — 🎯 The footer container is gone, and every rule that targeted it went with it ✅
+
+Symptom: the two account-row icons sat against the account name, ~48px short of the sidebar's right edge, leaving a reserved but empty band.
+
+Not a missing stylesheet — the **selector's premise had disappeared**. Every v2.3.0 footer rule (the 2b/2c `right:-40 / 2 / 44 / 86` ladder) hung off `[class*=footerActions]`, and in DSH NEXT `2.0.25-next` that container **does not exist at all** (element boxes read straight from the running GUI: `footArea` is there, `footerActions` is not). Not one rung applied, so the icons stayed wherever the plugins put them. Second cause: `settingsArea` reserved a hard-coded 92px (sized for two icons) while only one floated, squeezing the account row to 172px and stranding the in-row icon at 180.
+
+Fix (two rules): **2j** stops naming the container — buttons inside `footArea` but outside the account row / usage card are pinned with `position:absolute; right:6px; bottom:6px`; when a second one appears, `:has()` shifts the first left by 42px (counting buttons, not ordering them). **2k** reserves by actual icon count (48px for one, 90px for two).
+
+Measured (280px sidebar, content edge 272): 📱 192…228 → **230…266** (6px from the edge); 🖥 154…180 → 198…224; gap 12 → **6**; dead band 44px → **6px**.
 
 ---
 
