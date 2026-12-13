@@ -444,3 +444,41 @@ body:not(:has([data-sidebar-collapsed])) [class*="panelList"] [class*="panelUnpi
 body:not(:has([data-sidebar-collapsed])) [class*="panelList"] > * > :has([class*="panelUnpin"]) {
   display: none !important;
 }
+/* ── v2.4.0 · 2j. 页脚动作集群：按真 DOM 定位（footerActions 这一层在 2.0.25-next 里不存在）──
+   v2.3.0 及以前的 2b/2c 全部以 [class*=footerActions] 为前缀，而本机实测 DOM 里
+   这个容器出现 0 次 → 整套阶梯一条都没生效，图标一直停在插件默认位：
+   实测「远程控制」按钮 x=192…228，而内容右缘是 272 → 右边空出 44px 有占位没东西。
+   现在直接按「位于 footArea 内、又不在账号行/用量卡里」的按钮来定位，
+   无视中间层叫什么名字、有几层。 */
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"] button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *) {
+  position: absolute !important;
+  right: 6px !important;
+  bottom: 6px !important;
+  left: auto !important;
+  top: auto !important;
+  width: 36px !important;
+  height: 36px !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+  border-radius: 50% !important;
+  justify-content: center !important;
+  z-index: 2 !important;
+}
+
+/* 出现第二颗浮动图标时，把前一颗往左让 42px（36 + 6）。用 :has() 数按钮个数，
+   不依赖第几个、也不依赖包装层顺序。 */
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *) ~ button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *)) button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *) {
+  right: 48px !important;
+}
+
+/* 2k. 账号行让位：浮动图标只有一颗（36px）时让 48px 就够；两颗才让 90px。
+     原来默认写死 92px（THREE 版就是两颗的宽度），单图标时正是那 44px 空带的另一半成因。 */
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"] [class*="settingsArea"] {
+  padding-right: 48px !important;
+}
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *) ~ button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *)) [class*="settingsArea"] {
+  padding-right: 90px !important;
+}
