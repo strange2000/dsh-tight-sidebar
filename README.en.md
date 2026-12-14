@@ -9,10 +9,10 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3da639?style=flat-square" alt="MIT"></a>
-<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/version-2.2.0-ff8f2e?style=flat-square" alt="2.2.0"></a>
+<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/version-2.4.1-ff8f2e?style=flat-square" alt="2.4.1"></a>
 <a href="#-how-it-works"><img src="https://img.shields.io/badge/pure-CSS-c85cff?style=flat-square" alt="pure CSS"></a>
 <a href="#-install"><img src="https://img.shields.io/badge/platform-DSH%20NEXT%20%C2%B7%20Desktop-2f6feb?style=flat-square" alt="platform"></a>
-<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/iterations-23%20(10%20dead%20ends)-8b96a8?style=flat-square" alt="iterations"></a>
+<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/iterations-33%20(13%20dead%20ends)-8b96a8?style=flat-square" alt="iterations"></a>
 </p>
 
 <p><b>A pure-CSS sidebar density skin for DeepSeek Harness</b><br>
@@ -117,14 +117,14 @@ Once the footer icons are pinned to the right of the account row with `position:
 ## ⚠️ Known risks
 
 1. 🎯 **Semantic class names, not a stable API.** Selectors match substrings like `[class*="panelList"]`, `[class*="footArea"]`, `[class*="settingsArea"]` (official builds add a hash prefix, e.g. `bJOniG_footArea`). If a host upgrade renames them, the rules **fail silently** — no error, no wrong element styled, it just looks like the skin stopped working.
-2. 📌 **The footer part relies on absolute positioning.** It needs `footArea / footerActions / settingsArea` to exist. It is the only way to move icons into the account row without touching the host DOM (see the 10 rejected versions in the CHANGELOG).
+2. 📌 **The footer part relies on absolute positioning.** It needs `footArea` and `settingsArea`; `footerActions` **no longer exists** in current hosts (0 hits, measured on v2.4.0), so the rules count buttons inside `footArea` that sit outside the account row / usage card instead of naming a container (see the 13 rejected versions in the CHANGELOG).
 3. 🩹 **The `§2f` height reset is not optional.**
 4. 🧪 **Only verified on DSH NEXT 2.x (Windows / macOS).** The Web GUI shares the same renderer code.
 5. 🔍 **Do not guess the DOM.** Open the Web GUI in a browser (`http://127.0.0.1:<port>/?token=…`) and measure real bounding boxes.
 
 ## 📜 Versions & lessons
 
-**31 numbered iterations, 13 of them rejected**: two-column grid, `display:contents` flattening, specificity tiers, index-based positioning, flex re-flow, targeting wrapper class names, padding the container — nearly every dead end was walked.
+**33 numbered iterations, 13 of them rejected**: two-column grid, `display:contents` flattening, specificity tiers, index-based positioning, flex re-flow, targeting wrapper class names, padding the container — nearly every dead end was walked.
 
 Why each one failed is documented in **[CHANGELOG.en.md](CHANGELOG.en.md)** — that part is more useful than the final file.
 
@@ -135,7 +135,9 @@ Why each one failed is documented in **[CHANGELOG.en.md](CHANGELOG.en.md)** — 
 | v15 | Stable baseline: icon bar + v7 footer ✅ |
 | v21 | Adaptive reserved space + 36px band removed ✅ |
 | v24 | Adapts to the 38px wrapper added in `0.2.3-alpha.4` ✅ |
-| v31 | Icons centred in their tiles, footer icons flush to the sidebar edge ✅ **current** |
+| v31 | Icons centred in their tiles, footer icons flush to the sidebar edge ✅ |
+| v32 | Footer container gone from the host; positioning now counts real buttons ✅ |
+| v33 | Release zip loses its stray backup, doc counters aligned ✅ **current** |
 
 ## 🧩 Tuning it for your build
 

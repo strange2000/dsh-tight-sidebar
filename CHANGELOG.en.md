@@ -7,7 +7,20 @@
 </div>
 
 > A complete record of how this skin got here. ✅ = maintainer-confirmed, ❌ = rejected, ⚠️ = works but hides a trap.
-> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31, `2.4.0` = v32.
+> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31, `2.4.0` = v32, `2.4.1` = v33.
+
+---
+
+## v33 · 26,892 B / 484 lines · `2.4.1` — 🧹 Packaging and doc counters only; not a single byte of CSS changed ✅
+
+This version does not touch styling: `skin/patches.css` is **byte-identical** to v32 (26,892 B / SHA `c3933ea4…b815be07`). Everything changed is about what gets shipped:
+
+- The release zip had picked up `patches.css.v2.3.0.bak` (a 24,463 B backup) — packing now only takes the real files under `skin/`, backups stay out.
+- The README / README.en badges were still on `2.2.0` / `23 (10 dead ends)`, the prose said "31 numbered iterations", and the milestone table still marked v31 as "current" — all aligned to `2.4.1` / `33 (13 dead ends)` / v33.
+- The README claimed the footer needed `footArea / footerActions / settingsArea` to exist together, contradicting v32's finding (`footerActions` is 0 hits) — now reads "`footArea` + `settingsArea`; `footerActions` may be absent".
+- Both CONTRIBUTING files went from "21 iterations / ten dead ends" to "33 iterations / thirteen dead ends".
+
+⚠️ Known, not fixed: `preview/light.jpg` and `preview/dark.jpg` are currently the same image (identical SHA). The skin itself changes no colours, so the two differ only by host theme; a real dark screenshot is needed and is deferred to the next version.
 
 ---
 

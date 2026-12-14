@@ -9,10 +9,10 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3da639?style=flat-square" alt="MIT"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.2.0-ff8f2e?style=flat-square" alt="2.2.0"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.4.1-ff8f2e?style=flat-square" alt="2.4.1"></a>
 <a href="#-三段式原理"><img src="https://img.shields.io/badge/pure-CSS-c85cff?style=flat-square" alt="pure CSS"></a>
 <a href="#-安装"><img src="https://img.shields.io/badge/platform-DSH%20NEXT%20%C2%B7%20Desktop-2f6feb?style=flat-square" alt="platform"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/iterations-23%20(10%20dead%20ends)-8b96a8?style=flat-square" alt="iterations"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/iterations-33%20(13%20dead%20ends)-8b96a8?style=flat-square" alt="iterations"></a>
 </p>
 
 <p><b>给 DeepSeek Harness 用的纯 CSS 侧边栏排版皮肤</b><br>
@@ -119,14 +119,14 @@ cp skin/preview/light.jpg skin/preview/dark.jpg ~/.dsh/skins/tight-sidebar/previ
 ## ⚠️ 已知风险
 
 1. 🎯 **靠语义类名，不靠稳定 API。** 选择器匹配 `[class*="panelList"]`、`[class*="footArea"]`、`[class*="settingsArea"]` 这类子串（官方构建会给类名加哈希前缀，如 `bJOniG_footArea`）。宿主升级后若改了这些词，规则**静默失效**：不报错、也不会套错元素，表现就是「皮肤好像没生效」。
-2. 📌 **页脚那段是绝对定位方案。** 依赖 `footArea / footerActions / settingsArea` 三个容器同时存在，是唯一能不改宿主 DOM 就让图标进账号行的办法（代价见 CHANGELOG 里被推翻的 10 个版本）。
+2. 📌 **页脚那段是绝对定位方案。** 只要 `footArea` 与 `settingsArea` 在就成立；`footerActions` 在新宿主里**已经不存在**（v2.4.0 实测 0 次命中），所以规则不认容器名，改成数「`footArea` 内、又不在账号行/用量卡里」的按钮来定位（代价见 CHANGELOG 里被推翻的 13 个版本）。
 3. 🩹 **`§2f` 的高度归零不可省。** 见上一节，否则页脚永远多一条 36px 空带。
 4. 🧪 **只在 DSH NEXT 2.x（Windows / macOS）验证过。** Web GUI 与桌面端共用同一套渲染代码。
 5. 🔍 **调样式时别只靠肉眼。** 用浏览器打开 Web GUI（`http://127.0.0.1:<端口>/?token=…`）后，元素盒子的坐标可以直接量出来，比猜 DOM 可靠得多。
 
 ## 📜 版本与教训
 
-一共 **31 个编号版本**，其中 **13 个是被推翻的尝试**：网格两列、`display:contents` 摊平、特异性分层、按序号定位、flex 重排、按类名点名包装层、给容器补内边距…… 几乎每条死路都走过。
+一共 **33 个编号版本**，其中 **13 个是被推翻的尝试**：网格两列、`display:contents` 摊平、特异性分层、按序号定位、flex 重排、按类名点名包装层、给容器补内边距…… 几乎每条死路都走过。
 
 每个版本为什么失败、教训是什么，全写在 **[CHANGELOG.md](CHANGELOG.md)** —— 那部分比成品更有用。
 
@@ -137,7 +137,9 @@ cp skin/preview/light.jpg skin/preview/dark.jpg ~/.dsh/skins/tight-sidebar/previ
 | v15 | 稳定基线：面板图标条 + v7 页脚 ✅ |
 | v21 | 让位自适应 + 清掉 36px 空带 ✅ |
 | v24 | 适配 `0.2.3-alpha.4` 新增的 38px 包装层 ✅ |
-| v31 | 图标回到格子正中、页脚图标贴到侧栏右缘 ✅ **当前** |
+| v31 | 图标回到格子正中、页脚图标贴到侧栏右缘 ✅ |
+| v32 | 页脚容器从宿主流失，定位改按真实按钮计数 ✅ |
+| v33 | 发布包去备份、文档计数对齐 ✅ **当前** |
 
 ## 🧩 适配自己的版本
 
