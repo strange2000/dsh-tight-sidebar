@@ -9,10 +9,10 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3da639?style=flat-square" alt="MIT"></a>
-<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/version-2.4.1-ff8f2e?style=flat-square" alt="2.4.1"></a>
+<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/version-2.4.2-ff8f2e?style=flat-square" alt="2.4.2"></a>
 <a href="#-how-it-works"><img src="https://img.shields.io/badge/pure-CSS-c85cff?style=flat-square" alt="pure CSS"></a>
 <a href="#-install"><img src="https://img.shields.io/badge/platform-DSH%20NEXT%20%C2%B7%20Desktop-2f6feb?style=flat-square" alt="platform"></a>
-<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/iterations-33%20(13%20dead%20ends)-8b96a8?style=flat-square" alt="iterations"></a>
+<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/iterations-34%20(13%20dead%20ends)-8b96a8?style=flat-square" alt="iterations"></a>
 </p>
 
 <p><b>A pure-CSS sidebar density skin for DeepSeek Harness</b><br>
@@ -124,7 +124,7 @@ Once the footer icons are pinned to the right of the account row with `position:
 
 ## 📜 Versions & lessons
 
-**33 numbered iterations, 13 of them rejected**: two-column grid, `display:contents` flattening, specificity tiers, index-based positioning, flex re-flow, targeting wrapper class names, padding the container — nearly every dead end was walked.
+**34 numbered iterations, 13 of them rejected**: two-column grid, `display:contents` flattening, specificity tiers, index-based positioning, flex re-flow, targeting wrapper class names, padding the container — nearly every dead end was walked.
 
 Why each one failed is documented in **[CHANGELOG.en.md](CHANGELOG.en.md)** — that part is more useful than the final file.
 
@@ -137,7 +137,8 @@ Why each one failed is documented in **[CHANGELOG.en.md](CHANGELOG.en.md)** — 
 | v24 | Adapts to the 38px wrapper added in `0.2.3-alpha.4` ✅ |
 | v31 | Icons centred in their tiles, footer icons flush to the sidebar edge ✅ |
 | v32 | Footer container gone from the host; positioning now counts real buttons ✅ |
-| v33 | Release zip loses its stray backup, doc counters aligned ✅ **current** |
+| v33 | Release zip loses its stray backup, doc counters aligned ✅ |
+| v34 | Light-theme preview poster added; `light` / `dark` are no longer the same file ✅ **current** |
 
 ## 🧩 Tuning it for your build
 

@@ -11,6 +11,19 @@
 
 ---
 
+## v34 · 26,892 B / 484 行 · `2.4.2` — 🖼 浅色版预览海报补齐，`light` / `dark` 不再同一张 ✅
+
+CSS 仍然一个字节没动（与 v32 / v33 相同：26,892 B / SHA `c3933ea4…b815be07`）。这一版只换预览图与文档：
+
+- `skin/preview/light.jpg` 重做为**浅色底**海报（1280×640，88,632 B，SHA `c246efa3…`）：版式与深色版一致 —— 左边文案块（标题 / 副标题 / 三条省空间卖点 / 纯 CSS·零插件依赖·MIT 三个徽章 / 仓库地址），右边「改前 10 个面板各占一行」与「改后 2 行图标条 66px」两张卡片夹一个箭头。配色从深底换成浅灰蓝渐变底 + 白卡，卖点点标用蓝 / 橙 / 绿三色对应。
+- `skin/preview/dark.jpg` 保持不变（深色底那张，95,815 B / SHA `9bba260a…`）。两图 SHA 现已不同。
+- 海报源文件进仓库：`docs/poster-light.html`（13,219 B，纯 HTML/CSS + 内联 SVG 图标，无外部依赖）。改字改色后重新出图：
+  `chrome --headless=new --screenshot=light.png --window-size=1280,640 --force-device-scale-factor=1 file:///…/docs/poster-light.html`，再按 88 质量转 JPG。
+- 版本号 `2.4.1` → `2.4.2`；README / README.en 徽章与计数 → `2.4.2` / `34 (13 dead ends)`；CONTRIBUTING 中英「33 版」→「34 版」；本表映射补 `2.4.2` = v34。
+- **更正 v33 的说法**：那两张图都是**深色底**海报，缺的是**浅色底版本**，并不是「需要一张暗色截图」。v33 条目里那句已在下面标注更正。
+
+---
+
 ## v33 · 26,892 B / 484 行 · `2.4.1` — 🧹 只修打包与文档计数，CSS 一个字节没动 ✅
 
 这一版不碰样式：`skin/patches.css` 与 v32 **逐字节相同**（26,892 B / SHA `c3933ea4…b815be07`）。改的全是「发出去的东西」：
@@ -20,7 +33,9 @@
 - README 里「页脚依赖 `footArea / footerActions / settingsArea` 三个容器同时存在」与 v32 的事实矛盾（`footerActions` 实测 0 次出现），改成「`footArea` + `settingsArea`，`footerActions` 可缺失」。
 - CONTRIBUTING 中英两份的「21 版迭代里 10 条死路」→「33 版迭代里 13 条死路」。
 
-⚠️ 已知未修：`preview/light.jpg` 与 `preview/dark.jpg` 目前是同一张图（SHA 相同）。皮肤本身不改配色，两版观感只差宿主主题；补暗色版需要一张真正的暗色截图，留到下一版。
+⚠️ 已知未修：`preview/light.jpg` 与 `preview/dark.jpg` 当时是同一张图（SHA 相同）。
+
+> **更正（2026-12-14，v34）**：这两张都是**深色底**宣传海报，缺的是**浅色底版本**，不是「暗色截图」。v34 已补上浅色底那张，两图 SHA 现已不同。
 
 ---
 

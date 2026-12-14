@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --ink:#101828; --ink2:#344054; --mut:#667085; --faint:#98a2b3;
+    --line:#e4e7ec; --card:#ffffff;
+    --blue:#2f6bff; --orange:#f79009; --green:#12b76a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{width:1280px; height:640px; overflow:hidden;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 500px at 8% -10%, #ffffff 0%, rgba(255,255,255,0) 60%),
+      radial-gradient(700px 420px at 100% 110%, #dbe6ff 0%, rgba(219,230,255,0) 62%),
+      linear-gradient(135deg,#f9fbfe 0%,#eef3fa 52%,#e9eff9 100%);
+    position:relative;
+  }
+  .left{position:absolute; left:66px; top:92px; width:544px;}
+  .eyebrow{font-size:12.5px; letter-spacing:3.6px; color:var(--faint); font-weight:600;}
+  h1{font-size:62px; line-height:1.06; letter-spacing:1px; font-weight:900; margin:16px 0 0;}
+  .sub{font-size:27px; font-weight:800; color:#7b8aa6; margin-top:10px; letter-spacing:.6px;}
+  .tag{font-size:20px; color:var(--ink2); margin-top:8px; font-weight:500;}
+  .rule{width:104px; height:5px; background:var(--blue); border-radius:3px; margin:22px 0 24px;}
+  .pts{display:flex; flex-direction:column; gap:14px;}
+  .pt{display:flex; align-items:center; font-size:15px; color:#3d4a60;}
+  .dot{width:7px; height:7px; border-radius:2px; margin-right:12px; flex:none;}
+  .pt b{font-weight:700; color:#101828; margin-right:6px;}
+  .chips{display:flex; gap:10px; margin-top:34px;}
+  .chip{font-size:12.5px; font-weight:700; padding:5px 12px; border-radius:999px; background:#fff;}
+  .chip.b{color:var(--blue); border:1px solid #bfd2ff;}
+  .chip.g{color:#0b8a4f; border:1px solid #b6e6cb;}
+  .chip.o{color:#b45309; border:1px solid #f7d9a4;}
+  .url{position:absolute; left:66px; bottom:56px; font-size:13px; color:#7b87a0; letter-spacing:.4px;}
+  .stage{position:absolute; top:76px; left:694px; width:546px;}
+  .pair{display:flex; gap:34px;}
+  .col{width:246px;}
+  .cap{font-size:13px; color:var(--ink2); font-weight:700; margin-bottom:10px; display:flex; align-items:baseline; gap:8px;}
+  .cap .n{font-size:19px; font-weight:900; color:#111827;}
+  .cap .m{font-size:12px; color:var(--mut); font-weight:600;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    box-shadow:0 18px 42px rgba(16,24,40,.10), 0 2px 6px rgba(16,24,40,.04);
+    height:508px; padding:11px 10px; overflow:hidden; position:relative;
+  }
+  .card.hi{border:1.6px solid #6b97ff; box-shadow:0 22px 48px rgba(47,107,255,.20), 0 0 0 4px rgba(47,107,255,.07);}
+  .row{display:flex; align-items:center; height:24px; border-radius:6px; padding:0 6px; color:#344054; font-size:12.5px; gap:8px;}
+  .row .t{overflow:hidden; white-space:nowrap; text-overflow:ellipsis;}
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-bottom:4px;}
+  .grid:last-of-type{grid-template-columns:repeat(3,1fr);}
+  .tile{height:25px; border-radius:5px; background:#f6f8fc; display:flex; align-items:center; justify-content:center; color:#475467;}
+  svg{width:13px; height:13px; stroke:currentColor; fill:none; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; flex:none;}
+  .tabs{display:flex; gap:6px; margin:8px 0 7px;}
+  .tab{flex:1; height:23px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:11.5px; color:#667085; border:1px solid #eaecf0;}
+  .tab.on{background:#eef2f8; color:#1d2939; font-weight:700; border-color:#e0e5ee;}
+  .sec{display:flex; align-items:center; justify-content:space-between; font-size:11.5px; color:#475467; font-weight:700; padding:1px 4px 5px;}
+  .tool{display:flex; gap:7px; color:#98a2b3;}
+  .conv{display:flex; flex-direction:column;}
+  .conv .row{height:21px; font-size:12px; color:#3d4a60;}
+  .conv .row.sel{background:#eef3fb;}
+  .conv .row.new{color:#98a2b3;}
+  .col:first-child .conv .row{height:26px; font-size:12.5px;}
+  .conv .row.s{font-size:11.5px; color:#667085; justify-content:space-between;}
+  .conv .row.s .tm{color:#98a2b3; font-size:10.5px;}
+  .conv .row.more{color:#98a2b3;}
+  .usage{position:absolute; left:10px; right:10px; bottom:44px; border-top:1px solid #eef1f5; padding-top:7px;}
+  .usage .h{display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:#475467; font-weight:700;}
+  .usage .h .v{color:#1d2939;}
+  .usage .l{font-size:10.5px; color:#98a2b3; line-height:1.55;}
+  .acct{position:absolute; left:10px; right:10px; bottom:6px; display:flex; align-items:center; gap:7px;}
+  .av{width:18px; height:18px; border-radius:50%; background:#d6e0f5; color:#3a5a9b; font-size:9px; font-weight:800; display:flex; align-items:center; justify-content:center;}
+  .acct .nm{font-size:11.5px; color:#344054; flex:1;}
+  .acct .ico{width:22px; height:22px; border-radius:50%; border:1px solid #e4e7ec; display:flex; align-items:center; justify-content:center; color:#667085;}
+  .arrow{position:absolute; left:262px; top:300px; color:#a9b6cc;}
+  .arrow svg{width:26px; height:16px; stroke-width:1.6;}
+  .grow{display:none;}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-grid" viewBox="0 0 16 16"><path d="M2.5 2.5h4v4h-4zM9.5 2.5h4v4h-4zM2.5 9.5h4v4h-4zM11.5 9.5v4M9.5 11.5h4"/></symbol>
+  <symbol id="i-skill" viewBox="0 0 16 16"><path d="M3 3h4v4H3zM9 9h4v4H9zM9 3h4v4H9zM3 9h4v4H3z"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 16 16"><path d="M13.5 8a5.5 5.5 0 11-2-4.2M13.5 2.5v3.2h-3.2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.8 8S4.4 3.8 8 3.8 14.2 8 14.2 8 11.6 12.2 8 12.2 1.8 8 1.8 8z"/><circle cx="8" cy="8" r="1.9"/></symbol>
+  <symbol id="i-board" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 16 16"><circle cx="8" cy="5.4" r="2.6"/><path d="M2.8 13.4c.6-2.6 2.7-4 5.2-4s4.6 1.4 5.2 4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><path d="M2.2 4.2h11.6v7.6H2.2zM2.2 4.2 8 8.6l5.8-4.4"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 16 16"><path d="M6.2 3.2a2.4 2.4 0 00-2.4 2.4c-1 .4-1.6 1.3-1.6 2.4 0 .9.4 1.7 1.1 2.2-.2 1.5.9 2.6 2.4 2.6h.5V3.2zM9.8 3.2a2.4 2.4 0 012.4 2.4c1 .4 1.6 1.3 1.6 2.4 0 .9-.4 1.7-1.1 2.2.2 1.5-.9 2.6-2.4 2.6h-.5V3.2z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 16 16"><path d="M2.5 3.6 6 2.4l4 1.2 3.5-1.2v10L10 13.6 6 12.4 2.5 13.6zM6 2.4v10M10 3.6v10"/></symbol>
+  <symbol id="i-more" viewBox="0 0 16 16"><circle cx="3.4" cy="8" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="12.6" cy="8" r="1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7.2" cy="7.2" r="3.8"/><path d="M10.2 10.2 13.5 13.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 16 16"><path d="M2.6 4h10.8M4.6 8h6.8M6.6 12h2.8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M2.6 3.4h10.8v9.2H2.6zM8 5.6v5.2M5.4 8.2h5.2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 16 16"><path d="M4.4 2.4h7.2v11.2H4.4zM7 11.6h2"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 16 16"><path d="M2.4 3.4h11.2v7.2H2.4zM6 13.4h4M8 10.6v2.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.2 8.4 6.4 11.6 12.8 4.8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 26 16"><path d="M1 8h22M17 2.6 23 8l-6 5.4"/></symbol>
+</svg>
+
+<div class="left">
+  <div class="eyebrow">DEEPSEEK HARNESS · 侧边栏皮肤</div>
+  <h1>紧凑侧边栏</h1>
+  <div class="sub">Tight Sidebar</div>
+  <div class="tag">把纵向空间还给「工作区」</div>
+  <div class="rule"></div>
+  <div class="pts">
+    <div class="pt"><span class="dot" style="background:var(--blue)"></span><b>面板压成 2 行图标条</b><span style="color:#667085">省约 110px</span></div>
+    <div class="pt"><span class="dot" style="background:var(--orange)"></span><b>页脚图标并进账号行</b><span style="color:#667085">省约 80px</span></div>
+    <div class="pt"><span class="dot" style="background:var(--green)"></span><b>同屏多显示约 6 个会话</b></div>
+  </div>
+  <div class="chips">
+    <div class="chip b">纯 CSS</div>
+    <div class="chip g">零插件依赖</div>
+    <div class="chip o">MIT</div>
+  </div>
+</div>
+<div class="url">github.com/strange2000/dsh-tight-sidebar</div>
+
+<div class="stage">
+  <div class="pair">
+    <div class="col">
+      <div class="cap"><span class="n">改前</span><span class="m">10 个面板各占一行</span></div>
+      <div class="card">
+        <div class="conv">
+          <div class="row"><svg><use href="#i-grid"/></svg><span class="t">插件</span></div>
+          <div class="row"><svg><use href="#i-skill"/></svg><span class="t">Skill / MCP</span></div>
+          <div class="row"><svg><use href="#i-loop"/></svg><span class="t">自动化任务</span></div>
+          <div class="row"><svg><use href="#i-eye"/></svg><span class="t">上下文洞察</span></div>
+          <div class="row"><svg><use href="#i-board"/></svg><span class="t">任务看板</span></div>
+          <div class="row"><svg><use href="#i-agent"/></svg><span class="t">智能体</span></div>
+          <div class="row"><svg><use href="#i-mail"/></svg><span class="t">邮件</span></div>
+          <div class="row"><svg><use href="#i-brain"/></svg><span class="t">记忆</span></div>
+          <div class="row"><svg><use href="#i-map"/></svg><span class="t">仓库地图</span></div>
+          <div class="row"><svg><use href="#i-more"/></svg><span class="t">更多</span></div>
+        </div>
+        <div class="tabs"><div class="tab on">任务</div><div class="tab">频道</div></div>
+        <div class="sec">工作区
+          <span class="tool"><svg><use href="#i-search"/></svg><svg><use href="#i-filter"/></svg><svg><use href="#i-plus"/></svg></span>
+        </div>
+        <div class="conv">
+          <div class="row"><svg><use href="#i-pc"/></svg><span class="t">Rec…</span></div>
+          <div class="row"><svg><use href="#i-phone"/></svg><span class="t">远程控制</span></div>
+        </div>
+        <div class="usage">
+          <div class="h"><span>↑ 今日用量</span><span class="v">12.3M tokens</span></div>
+          <div class="l">128 次调用<br>DeepSeek ¥10.00<br>更新于 03:08</div>
+        </div>
+        <div class="acct"><div class="av">U</div><span class="nm"></span></div>
+      </div>
+    </div>
+    <div class="arrow"><svg><use href="#i-arrow"/></svg></div>
+    <div class="col">
+      <div class="cap"><span class="n">改后</span><span class="m">2 行图标条 66px</span></div>
+      <div class="card hi">
+        <div class="grid">
+          <div class="tile"><svg><use href="#i-grid"/></svg></div>
+          <div class="tile"><svg><use href="#i-skill"/></svg></div>
+          <div class="tile"><svg><use href="#i-loop"/></svg></div>
+          <div class="tile"><svg><use href="#i-eye"/></svg></div>
+          <div class="tile"><svg><use href="#i-board"/></svg></div>
+          <div class="tile"><svg><use href="#i-agent"/></svg></div>
+          <div class="tile"><svg><use href="#i-mail"/></svg></div>
+        </div>
+        <div class="grid">
+          <div class="tile"><svg><use href="#i-brain"/></svg></div>
+          <div class="tile"><svg><use href="#i-map"/></svg></div>
+          <div class="tile"><svg><use href="#i-more"/></svg></div>
+        </div>
+        <div class="tabs"><div class="tab on">任务</div><div class="tab">频道</div></div>
+        <div class="sec">工作区
+          <span class="tool"><svg><use href="#i-search"/></svg><svg><use href="#i-filter"/></svg><svg><use href="#i-plus"/></svg></span>
+        </div>
+        <div class="conv">
+          <div class="row"><svg><use href="#i-pc"/></svg><span class="t">project-a</span></div>
+          <div class="row"><svg><use href="#i-pc"/></svg><span class="t">project-b</span></div>
+          <div class="row"><svg><use href="#i-pc"/></svg><span class="t">project-c</span></div>
+          <div class="row"><svg><use href="#i-pc"/></svg><span class="t">project-d</span></div>
+          <div class="row sel"><svg><use href="#i-plus"/></svg><span class="t">新会话</span></div>
+          <div class="row s"><span class="t">Session 1</span><span class="tm">1分钟</span></div>
+          <div class="row s"><span class="t">Session 2</span><span class="tm">1小时</span></div>
+          <div class="row s"><span class="t">Session 3</span><span class="tm">1小时</span></div>
+          <div class="row s"><span class="t">Session 4</span><span class="tm">1小时</span></div>
+          <div class="row s"><span class="t">Session 5</span><span class="tm">4小时</span></div>
+          <div class="row more"><span class="t">展开其余 130 个会话</span></div>
+        </div>
+        <div class="usage">
+          <div class="h"><span>↑ 今日用量</span><span class="v">12.3M tokens</span></div>
+          <div class="l">128 次调用<br>DeepSeek ¥10.00<br>更新于 02:56</div>
+        </div>
+        <div class="acct"><div class="av">U</div><span class="nm">User</span>
+          <span class="ico"><svg><use href="#i-check"/></svg></span>
+          <span class="ico"><svg><use href="#i-mail"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

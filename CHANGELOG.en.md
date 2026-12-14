@@ -11,6 +11,19 @@
 
 ---
 
+## v34 · 26,892 B / 484 lines · `2.4.2` — 🖼 A light-theme preview poster, so `light` and `dark` are no longer one file ✅
+
+Not a byte of CSS changed (identical to v32 / v33: 26,892 B / SHA `c3933ea4…b815be07`). Only the preview image and the docs moved:
+
+- `skin/preview/light.jpg` is now a **light-background** poster (1280×640, 88,632 B, SHA `c246efa3…`): same layout as the dark one — copy block on the left (title / subtitle / three space-saving points / the 纯 CSS · zero-dependency · MIT chips / repo URL), and on the right the "改前 10 panels, one per row" card and the "改后 2 icon rows, 66px" card with an arrow between them. The palette flips to a pale blue-grey gradient with white cards; the three bullet dots keep their blue / orange / green coding.
+- `skin/preview/dark.jpg` is untouched (the dark-background one, 95,815 B / SHA `9bba260a…`). The two files now differ.
+- The poster source lives in the repo: `docs/poster-light.html` (13,219 B, plain HTML/CSS + inline SVG icons, no external dependencies). To regenerate:
+  `chrome --headless=new --screenshot=light.png --window-size=1280,640 --force-device-scale-factor=1 file:///…/docs/poster-light.html`, then convert to JPG at quality 88.
+- Version `2.4.1` → `2.4.2`; README / README.en badges and counters → `2.4.2` / `34 (13 dead ends)`; both CONTRIBUTING files "33 iterations" → "34"; this mapping table gains `2.4.2` = v34.
+- **Correction to v33**: both images were **dark-background** posters all along — the missing one was the **light** version, not "a dark screenshot". That v33 line now carries a note.
+
+---
+
 ## v33 · 26,892 B / 484 lines · `2.4.1` — 🧹 Packaging and doc counters only; not a single byte of CSS changed ✅
 
 This version does not touch styling: `skin/patches.css` is **byte-identical** to v32 (26,892 B / SHA `c3933ea4…b815be07`). Everything changed is about what gets shipped:
@@ -20,7 +33,9 @@ This version does not touch styling: `skin/patches.css` is **byte-identical** to
 - The README claimed the footer needed `footArea / footerActions / settingsArea` to exist together, contradicting v32's finding (`footerActions` is 0 hits) — now reads "`footArea` + `settingsArea`; `footerActions` may be absent".
 - Both CONTRIBUTING files went from "21 iterations / ten dead ends" to "33 iterations / thirteen dead ends".
 
-⚠️ Known, not fixed: `preview/light.jpg` and `preview/dark.jpg` are currently the same image (identical SHA). The skin itself changes no colours, so the two differ only by host theme; a real dark screenshot is needed and is deferred to the next version.
+⚠️ Known, not fixed: `preview/light.jpg` and `preview/dark.jpg` were the same image at that point (identical SHA).
+
+> **Correction (2026-12-14, v34)**: both were **dark-background** posters; what was missing was the **light** version, not "a dark screenshot". v34 added the light one and the two files now have different SHAs.
 
 ---
 
