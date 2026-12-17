@@ -9,10 +9,10 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3da639?style=flat-square" alt="MIT"></a>
-<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/version-2.4.3-ff8f2e?style=flat-square" alt="2.4.3"></a>
+<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/version-2.4.4-ff8f2e?style=flat-square" alt="2.4.4"></a>
 <a href="#-how-it-works"><img src="https://img.shields.io/badge/pure-CSS-c85cff?style=flat-square" alt="pure CSS"></a>
 <a href="#-install"><img src="https://img.shields.io/badge/platform-DSH%20NEXT%20%C2%B7%20Desktop-2f6feb?style=flat-square" alt="platform"></a>
-<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/iterations-35%20(13%20dead%20ends)-8b96a8?style=flat-square" alt="iterations"></a>
+<a href="CHANGELOG.en.md"><img src="https://img.shields.io/badge/iterations-36%20(14%20dead%20ends)-8b96a8?style=flat-square" alt="iterations"></a>
 </p>
 
 <p><b>A pure-CSS sidebar density skin for DeepSeek Harness</b><br>

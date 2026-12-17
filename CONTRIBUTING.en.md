@@ -23,7 +23,7 @@ Then confirm two things:
 |---|---|
 | **Do not touch colour, material or type** | This skin's remit is layout only. Remapping `--dsw-*` tokens forks the palette away from the official default and becomes unmanageable the moment the theme updates. |
 | **Only take effect while the sidebar is expanded** | Every selector must be predicated on "no `[data-sidebar-collapsed]` on `body`". Otherwise the collapsed state gets an overflow bar. |
-| **Do not stack `!important` to win the cascade** | Half of the thirteen dead ends across 35 iterations went that way. Change the cheaper-to-change ancestor instead of raising specificity. |
+| **Do not stack `!important` to win the cascade** | Half of the fourteen dead ends across 36 iterations went that way. Change the cheaper-to-change ancestor instead of raising specificity. |
 
 Before changing anything, read the versions that were overturned in [CHANGELOG.en.md](CHANGELOG.en.md) — most "new ideas" have already died there once, with the reason recorded.
 

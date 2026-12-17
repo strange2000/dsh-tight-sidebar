@@ -7,7 +7,18 @@
 </div>
 
 > A complete record of how this skin got here. ✅ = maintainer-confirmed, ❌ = rejected, ⚠️ = works but hides a trap.
-> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31, `2.4.0` = v32, `2.4.1` = v33, `2.4.2` = v34, `2.4.3` = v35.
+> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31, `2.4.0` = v32, `2.4.1` = v33, `2.4.2` = v34, `2.4.3` = v35, `2.4.4` = v36.
+
+---
+
+## v36 · 28,943 B / 517 lines · `2.4.4` — 🎯 Footer icons line up right-to-left by structure, no icon ever named ✅
+
+Reverts v2.4.3's `2k-harness` (`:has([class*="RemoteAccountEntry"])` + `padding-right:6px`) — that icon-name-specific rule pushed the in-flow remote icon to x≈240 on DSH NEXT, colliding with the 2j floating icon (x≈230…266). The user was explicit: "don't pin any icon, so a third one added later still lines up automatically; I want them arranged right-to-left."
+
+- **Measured root cause**: the NEXT harness account row `triggerRow` holds two remote entries — one is the phone icon that 2j floats to `right:6px`, the other is the in-flow `dshRemoteAccountEntry` (desktop icon). v2.4.3 shrank the latter's `settingsArea` padding to 6px, pushing it into the exact same corner.
+- **Fix (zero icon names, pure structure)**: every button inside a child of the account row *after* the account menu (`:first-child`) is absolutely positioned to the footArea's right edge, 36×36 circle, stepping 42px right-to-left (36 icon + 6 gap); the 2nd–5th use `:nth-last-child(2..5):not(:first-child) button` at `right:90/132/174/216px`. `:not(:first-child)` guarantees the account menu is never treated as an icon. Any count, auto-spaced — adding a third icon needs no CSS change.
+- **Measured** (1280×800, 280px sidebar, Web GUI boxes): desktop icon x182…218, phone icon x230…266, 12px gap with no overlap, both to the right of the account name, right-to-left phone→desktop.
+- Version `2.4.3` → `2.4.4`; README / README.en badges and counters → `2.4.4` / `36 (14 dead ends)`; both CONTRIBUTING files "35 iterations" → "36"; this mapping table gains `2.4.4` = v36.
 
 ---
 
