@@ -515,3 +515,38 @@ body:not(:has([data-sidebar-collapsed])) [class*="footArea"] [class*="triggerRow
 body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has([class*="triggerRow"] > :not(:first-child) button) [class*="settingsArea"] {
   padding-right: 6px !important;
 }
+
+/* ── v2.4.5 · 2m. 修复 harness DOM：图标上下错位 + 账号悬浮框压图标 ──────
+   2026-12-17 实测（DSH NEXT，侧栏 build OpoS0a_）根因两条：
+   ① 上下错位：triggerRow 自带 position:relative，账号行里的 Remote 图标
+      absolute 锚到 triggerRow（y=746…790），而 footerActions 里的「远程控制」
+      锚到 footArea（y=644…794）。两者都写 bottom:6px，锚点却差 4px，
+      实测 Remote y=748 / 远程控制 y=752 → 一高一低。
+   ② 悬浮框：账号菜单按钮 width:246px 撑满整行，图标 absolute 浮在它上面，
+      hover 账号时整条 246px 高亮框压到右侧图标上。
+   修法：
+     · triggerRow 取消相对定位 → 所有页脚图标统一锚到 footArea，同一右缘线、
+       同一个 y；不再依赖「钉死某个图标名」。
+     · triggerRow 按图标数预留 padding-right，账号按钮随之收窄，不再与图标重叠。
+       基础 2 格 92px（6+36 + 6+36 + 6），第 3/4/5 个由 :has() 自动往左让 42px。
+       判定用 footerActions 的 nth-last-of-type，与此前排布规则同源，数量任意。 */
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"] [class*="triggerRow"] {
+  position: static !important;
+  padding-right: 92px !important;
+}
+
+/* 第 3 个图标 → 134px */
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has([class*="footerActions"] button:nth-last-of-type(3)) [class*="triggerRow"],
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has([class*="footerActions"] > * > *:nth-child(3) > button) [class*="triggerRow"] {
+  padding-right: 134px !important;
+}
+/* 第 4 个图标 → 176px */
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has([class*="footerActions"] button:nth-last-of-type(4)) [class*="triggerRow"],
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has([class*="footerActions"] > * > *:nth-child(4) > button) [class*="triggerRow"] {
+  padding-right: 176px !important;
+}
+/* 第 5 个图标 → 218px */
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has([class*="footerActions"] button:nth-last-of-type(5)) [class*="triggerRow"],
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has([class*="footerActions"] > * > *:nth-child(5) > button) [class*="triggerRow"] {
+  padding-right: 218px !important;
+}

@@ -7,7 +7,18 @@
 </div>
 
 > A complete record of how this skin got here. ✅ = maintainer-confirmed, ❌ = rejected, ⚠️ = works but hides a trap.
-> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31, `2.4.0` = v32, `2.4.1` = v33, `2.4.2` = v34, `2.4.3` = v35, `2.4.4` = v36.
+> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31, `2.4.0` = v32, `2.4.1` = v33, `2.4.2` = v34, `2.4.3` = v35, `2.4.4` = v36, `2.4.5` = v37.
+
+---
+
+## v37 · 31,337 B / 552 lines · `2.4.5` — 🎯 All footer icons anchored to footArea; fixes misaligned icons and the hover box ✅
+
+v2.4.4's structural count-and-position approach exposed two new problems on DSH NEXT's harness DOM (sidebar build `OpoS0a_`): the remote icon in the account row is anchored to its own `triggerRow` while the one in `footerActions` is anchored to `footArea`; both write `bottom:6px` but against different containers, leaving a 4px difference — one icon sits higher. The account menu button is `width:246px`, full row, so the hover grey box covers the icons on the right. User reported "footer icons misaligned vertically + hover box covering icons".
+
+- **Measured root cause**: `triggerRow` carries `position:relative`. The account-row Remote icon is at y=748, the `footerActions` remote-control at y=752 — same `bottom:6px`, different containing blocks → 4px gap. The 246px account button → hover box over the icons.
+- **Fix (still no icon names)**: `triggerRow` becomes `position:static` → every footer icon anchors to `footArea`, same right edge and same y; `triggerRow` reserves `padding-right` by icon count: 92px for the base 2 slots; the 3rd/4th/5th are shifted left by 42px automatically via `:has(footerActions button:nth-last-of-type(3..5))` → 134/176/218px. Any count, auto-yield.
+- **Measured** (Web GUI boxes): the two icons sit at x=188 / x=230, both y=752 — perfectly level; the account button shrank 246→154px with a 24px gap to the icons; the hover box wraps only the avatar + nickname, no longer covering the icons.
+- Version `2.4.4` → `2.4.5`; README / README.en badges → `2.4.5` / `37 (14 dead ends)`, prose counter aligned with the badge (previously prose said 35/13 while badge said 36/14); both CONTRIBUTING files "36 iterations" → "37"; this mapping table gains `2.4.5` = v37. v2.4.4's structural approach is inherited, so no new dead end is counted.
 
 ---
 
