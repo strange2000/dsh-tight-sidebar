@@ -7,7 +7,17 @@
 </div>
 
 > A complete record of how this skin got here. ✅ = maintainer-confirmed, ❌ = rejected, ⚠️ = works but hides a trap.
-> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31, `2.4.0` = v32, `2.4.1` = v33.
+> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31, `2.4.0` = v32, `2.4.1` = v33, `2.4.2` = v34, `2.4.3` = v35.
+
+---
+
+## v35 · 27,689 B / 496 lines · `2.4.3` — 🩹 Fixed the blank gap at the right of the account row on the harness client ✅
+
+Only one CSS rule added (11 lines, +797 B). The previous `2k` reserved space with a hard-coded `padding-right:48px` for the old DOM, but the new harness client puts the remote entry `dshRemoteAccountEntry` **inside** `settingsArea` in normal flow — not an absolute-positioned sibling as before — so that padding just turned into a blank band to the right of the icon.
+
+- **Measured** in the Web GUI: the account area ends at x=272; with `padding-right:48px` the remote icon stops at x=224, leaving 48px blank (the host's default 92px leaves 92px; raising it to 90px only pushes the icon further left). The existing `2j` rule meant to float the icon to the bottom-right never matched here: its `:not([class*="settingsArea"] *)` excludes a button that lives *inside* the account area.
+- **Fix**: `footArea:has([class*="RemoteAccountEntry"]) settingsArea { padding-right:6px }` — the icon is already in flow and needs no reservation, so shrinking the padding puts it back against the right edge (icon at 240…266, 6px margin). The old DOM does not match `:has(RemoteAccountEntry)` and keeps the original 48px / 90px ladder; the two branches cannot collide.
+- Version `2.4.2` → `2.4.3`; README / README.en badges and counters → `2.4.3` / `35 (13 dead ends)`; both CONTRIBUTING files "34 iterations" → "35"; this mapping table gains `2.4.3` = v35.
 
 ---
 

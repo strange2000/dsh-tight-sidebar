@@ -479,6 +479,17 @@ body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has(button:not([cla
 body:not(:has([data-sidebar-collapsed])) [class*="footArea"] [class*="settingsArea"] {
   padding-right: 48px !important;
 }
+
+/* v2.4.3 · 2k-harness：新 harness DOM 的远程入口 dshRemoteAccountEntry 是在
+   settingsArea 文档流内（不是老 DOM 那种被 2j 浮到 absolute 的兄弟节点），
+   图标右端 = 账号区右缘(272) − settingsArea 的 padding-right。实测宿主默认
+   padding 92px → 图标停在 180、空白 92px；补丁原来的 48px → 停在 224、空白
+   48px；加大到 90px 反而更靠左（空白 90px）。要贴右缘必须把 padding 调小，
+   这里设 6px，图标落在 240…266、右侧留 6px 边距。
+   老 DOM 不匹配 :has(remoteAccountEntry)，仍走上面的 48px / 90px 让位规则。 */
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has([class*="RemoteAccountEntry"]) [class*="settingsArea"] {
+  padding-right: 6px !important;
+}
 body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *) ~ button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *)) [class*="settingsArea"] {
   padding-right: 90px !important;
 }
