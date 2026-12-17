@@ -550,3 +550,25 @@ body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has([class*="footer
 body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:has([class*="footerActions"] > * > *:nth-child(5) > button) [class*="triggerRow"] {
   padding-right: 218px !important;
 }
+
+/* ── v2.4.6-hotfix · harness 无浮动图标时消除账号行最右空白带 ──────────
+   2026-12-17 用户实测：deepseek harness 客户端底栏最右侧又出现空白占位。
+   根因：v2.4.4/2.4.5 假设账号行右侧第一格被浮动图标占用，把账号行图标固定
+   right:48px、triggerRow padding:92px。harness 的 footerActions 是空壳
+   （只有用量卡、无浮动图标）→ 第一格没人占，空出 48px 空白带。
+   守卫：仅当 footArea 内不存在浮动图标按钮（不在账号行/用量卡/stack 内的按钮）
+   时生效；有浮动图标的 DSH NEXT 保持 v2.4.4/2.4.5 原样，完全不受影响。
+   实测（harness，1 颗图标）：图标 x=230..266（右边 6px）、账号按钮 154→198px、
+   右缘 208 与图标留 22px 空隙，空白带消失。 */
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:not(:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *))) [class*="triggerRow"] > :not(:first-child) button { right: 6px !important; }
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:not(:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *))) [class*="triggerRow"] > :nth-last-child(2):not(:first-child) button { right: 48px !important; }
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:not(:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *))) [class*="triggerRow"] > :nth-last-child(3):not(:first-child) button { right: 90px !important; }
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:not(:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *))) [class*="triggerRow"] > :nth-last-child(4):not(:first-child) button { right: 132px !important; }
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:not(:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *))) [class*="triggerRow"] > :nth-last-child(5):not(:first-child) button { right: 174px !important; }
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:not(:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *))) [class*="triggerRow"] > :nth-last-child(6):not(:first-child) button { right: 216px !important; }
+/* triggerRow 让位按实际颗数：1颗48 / 2颗90 / 3颗132 / 4颗174 / 5颗216 */
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:not(:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *))) [class*="triggerRow"] { padding-right: 48px !important; }
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:not(:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *))) :has([class*="triggerRow"] > :nth-child(3) button) [class*="triggerRow"] { padding-right: 90px !important; }
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:not(:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *))) :has([class*="triggerRow"] > :nth-child(4) button) [class*="triggerRow"] { padding-right: 132px !important; }
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:not(:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *))) :has([class*="triggerRow"] > :nth-child(5) button) [class*="triggerRow"] { padding-right: 174px !important; }
+body:not(:has([data-sidebar-collapsed])) [class*="footArea"]:not(:has(button:not([class*="settingsArea"] *):not([class*="footCard"] *):not([class*="footMain"] *):not([class*="cm-footer-stack"] *))) :has([class*="triggerRow"] > :nth-child(6) button) [class*="triggerRow"] { padding-right: 216px !important; }

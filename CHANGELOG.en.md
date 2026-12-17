@@ -7,9 +7,18 @@
 </div>
 
 > A complete record of how this skin got here. ✅ = maintainer-confirmed, ❌ = rejected, ⚠️ = works but hides a trap.
-> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31, `2.4.0` = v32, `2.4.1` = v33, `2.4.2` = v34, `2.4.3` = v35, `2.4.4` = v36, `2.4.5` = v37.
+> Version numbers are iteration indices, not releases — **the first release is `2.0.0`** (= v21), `2.1.0` = v22, `2.2.0` = v23, `2.3.0` = v31, `2.4.0` = v32, `2.4.1` = v33, `2.4.2` = v34, `2.4.3` = v35, `2.4.4` = v36, `2.4.5` = v37, `2.4.6` = v38.
 
 ---
+
+## v38 · 35,513 B / 574 lines · `2.4.6` — 🩹 Fixed the hotfix selector bracket and the blank band on harness without floating icons ✅
+
+After v2.4.5 the user measured two issues: (1) the tight sidebar stopped working entirely on DSH NEXT; (2) a blank band reappeared at the far right of the footer on the deepseek harness client.
+
+- **Why it broke (my typo)**: the 11 guard rules added after v2.4.5 were missing one closing bracket in the selector end (`:not(... *))` should be `*)))`); the browser discards the whole rule, so the hotfix never applied on DSH NEXT. Fixed — all three `patches.css` copies hash-identical (`732145b1…`), all 62 rule blocks balanced.
+- **Blank-band root cause**: v2.4.4/2.4.5 assumed the first slot right of the account row is a floating icon, pinning the account button to `right:48px` and `triggerRow padding-right:92px`. Harness's `footerActions` is an empty shell (usage card only, no floating icon) → nobody occupies that slot, leaving a 48px band.
+- **Fix (guard, only when no floating icon, no icon named)**: only when `footArea` has no floating-icon button, place the account-row buttons at `right:6/48/90/…px` by count and yield `triggerRow padding-right` 48/90/132/…px; DSH NEXT with floating icons keeps the v2.4.4/2.4.5 behaviour, fully untouched. Measured on harness (1 icon): icon x230..266 (6px from right), account button 154→198px, 22px gap to the icon, band gone.
+- **Unchanged**: the rest of the CSS, preview images, README/CONTRIBUTING structure; version `2.4.5` → `2.4.6`; badges/counters → `2.4.6` / `38 (14 dead ends)`; this table gains `2.4.6` = v38 (the bracket typo is a pre-release self-check, not a new dead end).
 
 ## v37 · 31,337 B / 552 lines · `2.4.5` — 🎯 All footer icons anchored to footArea; fixes misaligned icons and the hover box ✅
 

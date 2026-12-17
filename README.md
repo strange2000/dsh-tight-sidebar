@@ -9,10 +9,10 @@
 
 <p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3da639?style=flat-square" alt="MIT"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.4.5-ff8f2e?style=flat-square" alt="2.4.5"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-2.4.6-ff8f2e?style=flat-square" alt="2.4.6"></a>
 <a href="#-三段式原理"><img src="https://img.shields.io/badge/pure-CSS-c85cff?style=flat-square" alt="pure CSS"></a>
 <a href="#-安装"><img src="https://img.shields.io/badge/platform-DSH%20NEXT%20%C2%B7%20Desktop-2f6feb?style=flat-square" alt="platform"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/iterations-37%20(14%20dead%20ends)-8b96a8?style=flat-square" alt="iterations"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/iterations-38%20(14%20dead%20ends)-8b96a8?style=flat-square" alt="iterations"></a>
 </p>
 
 <p><b>给 DeepSeek Harness 用的纯 CSS 侧边栏排版皮肤</b><br>
@@ -126,7 +126,7 @@ cp skin/preview/light.jpg skin/preview/dark.jpg ~/.dsh/skins/tight-sidebar/previ
 
 ## 📜 版本与教训
 
-一共 **37 个编号版本**，其中 **14 个是被推翻的尝试**：网格两列、`display:contents` 摊平、特异性分层、按序号定位、flex 重排、按类名点名包装层、给容器补内边距…… 几乎每条死路都走过。
+一共 **38 个编号版本**，其中 **14 个是被推翻的尝试**：网格两列、`display:contents` 摊平、特异性分层、按序号定位、flex 重排、按类名点名包装层、给容器补内边距…… 几乎每条死路都走过。
 
 每个版本为什么失败、教训是什么，全写在 **[CHANGELOG.md](CHANGELOG.md)** —— 那部分比成品更有用。
 
@@ -143,7 +143,8 @@ cp skin/preview/light.jpg skin/preview/dark.jpg ~/.dsh/skins/tight-sidebar/previ
 | v34 | 浅色版预览海报补齐，`light` / `dark` 不再同一张 ✅ |
 | v35 | 修 harness 客户端账号行右侧空白，远程图标贴回右缘 ✅ |
 | v36 | 页脚图标按结构从右往左排，不再点名任何图标 ⚠️（harness DOM 上图标上下错位、悬浮框压图标） |
-| v37 | 图标锚点统一到 footArea + 账号行按图标数让位，修好上下错位与悬浮框 ✅ **当前** |
+| v37 | 图标锚点统一到 footArea + 账号行按图标数让位，修好上下错位与悬浮框 ✅ |
+| v38 | 修 hotfix 规则括号（NEXT 失效）+ harness 无浮动图标时右侧空白带 ✅ **当前** |
 
 ## 🧩 适配自己的版本
 
